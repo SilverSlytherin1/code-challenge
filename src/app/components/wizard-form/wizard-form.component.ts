@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, DestroyRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormControl,
@@ -675,6 +675,7 @@ export class WizardFormComponent {
   selectedField: WizardField | null = null;
   isSaving = false;
   imagePreviewUrls: { [fieldName: string]: string } = {};
+  private destroyRef = inject(DestroyRef);
 
   constructor(
     private dialogRef: MatDialogRef<WizardFormComponent>,
@@ -905,7 +906,7 @@ export class WizardFormComponent {
 
     this.wizardService
       .saveWizardData(this.wizard.id, formData)
-      .pipe(takeUntilDestroyed())
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (result) => {
           this.isSaving = false;
@@ -920,14 +921,21 @@ export class WizardFormComponent {
         },
         error: (error) => {
           this.isSaving = false;
-          this.snackBar.open(
+          
+          // Show error message with retry action
+          const snackBarRef = this.snackBar.open(
             error.message || 'Errore durante il salvataggio. Riprova.',
             'Riprova',
             {
-              duration: 5000,
+              duration: 8000,
               panelClass: ['error-snackbar'],
             }
           );
+
+          // Handle retry action
+          snackBarRef.onAction().subscribe(() => {
+            this.saveWizard(); // Retry the save operation
+          });
         },
       });
   }
