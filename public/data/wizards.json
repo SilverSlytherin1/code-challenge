@@ -1,0 +1,358 @@
+[
+    {
+        "id": "1",
+        "name": "Lead Generation",
+        "description": "Perfect to put on a Website. It generate leads based on your business needs",
+        "fields": [
+            {
+                "section": "GENERAL",
+                "name": "Assistant Name",
+                "description": "The name of your assistant",
+                "type": "text",
+                "required": true
+            },
+            {
+                "section": "GENERAL",
+                "name": "Assistant Description",
+                "description": "The description of your assistant",
+                "type": "text",
+                "required": true,
+                "default": "Assistente per il Sito Aziendale"
+            },
+            {
+                "section": "GENERAL",
+                "name": "Assistant Image",
+                "description": "The image of your assistant",
+                "type": "image",
+                "required": false
+            },
+            {
+                "section": "AISETTING",
+                "name": "model",
+                "description": "The model of your assistant. Here you find our suggested models, you can customize further later.",
+                "type": "select",
+                "required": true,
+                "options": [
+                    {
+                        "value": "gpt-4.1-mini",
+                        "label": "GPT-4.1-Mini",
+                        "selected": true,
+                        "description": "The best value for money. 0.5 Credit per Message"
+                    },
+                    {
+                        "value": "gpt-4.1",
+                        "label": "GPT-4.1",
+                        "description": "Maximum intelligence, overkill for most cases. 2 Credit per Message"
+                    },
+                    {
+                        "value": "gemini-2.5-flash",
+                        "label": "Gemini 2.5 Flash",
+                        "description": "Very value for money. 0.5 Credit per Message"
+                    },
+                    {
+                        "value": "gemini-2.5-pro",
+                        "label": "Gemini 2.5 Pro",
+                        "description": "The best value for money. 2 Credit per Message"
+                    }
+                ]
+            },
+            {
+                "section": "AISETTING",
+                "name": "WELCOME_MESSAGE",
+                "description": "The welcome message of your assistant",
+                "type": "text",
+                "required": true,
+                "default": "Hello, Welcome to Our Website, i Am Michela, your assistant, how can I help you today?"
+            },
+            {
+                "section": "AISETTING",
+                "name": "SYSTEM_PROMPT",
+                "description": "This is the system prompt of your assistant. You can customize it later.",
+                "type": "text",
+                "required": true,
+                "default": " You are a helpful assistant that can answer questions and help with tasks. You are part of a company called {{company_name}}. This is the company Description: {{company_description}}",
+                "substitutions": [
+                    {
+                        "name": "company_name",
+                        "description": "The Name of the company",
+                        "type": "text",
+                        "required": true
+                    },
+                    {
+                        "name": "company_description",
+                        "description": "The Description of the company. Please describe the company in a few sentences",
+                        "type": "long_text",
+                        "required": true
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "2",
+        "name": "Preparazione Preventivi",
+        "description": "Assistente di supporto per la preparazione dei preventivi",
+        "fields": [
+            {
+                "section": "GENERAL",
+                "name": "Assistant Name",
+                "description": "The name of your assistant",
+                "type": "text",
+                "required": true
+            },
+            {
+                "section": "GENERAL",
+                "name": "Assistant Description",
+                "description": "The description of your assistant",
+                "type": "text",
+                "required": true,
+                "default": "Assistente per il Sito Aziendale"
+            },
+            {
+                "section": "GENERAL",
+                "name": "Assistant Image",
+                "description": "The image of your assistant",
+                "type": "image",
+                "required": false
+            },
+            {
+                "section": "AISETTING",
+                "name": "model",
+                "description": "The model of your assistant. Here you find our suggested models, you can customize further later.",
+                "type": "select",
+                "required": true,
+                "options": [
+                    {
+                        "value": "gpt-4.1-mini",
+                        "label": "GPT-4.1-Mini",
+                        "selected": true,
+                        "description": "The best value for money. 0.5 Credit per Message"
+                    },
+                    {
+                        "value": "gpt-4.1",
+                        "label": "GPT-4.1",
+                        "description": "Maximum intelligence, overkill for most cases. 2 Credit per Message"
+                    },
+                    {
+                        "value": "gemini-2.5-flash",
+                        "label": "Gemini 2.5 Flash",
+                        "description": "Very value for money. 0.5 Credit per Message"
+                    },
+                    {
+                        "value": "gemini-2.5-pro",
+                        "label": "Gemini 2.5 Pro",
+                        "description": "The best value for money. 2 Credit per Message"
+                    }
+                ]
+            },
+            {
+                "section": "AISETTING",
+                "name": "WELCOME_MESSAGE",
+                "description": "The welcome message of your assistant",
+                "type": "text",
+                "required": true,
+                "default": "Hello, Welcome to Our Website, i Am Michela, your assistant, how can I help you today?"
+            },
+            {
+                "section": "AISETTING",
+                "name": "SYSTEM_PROMPT",
+                "description": "This is the system prompt of your assistant. You can customize it later.",
+                "type": "text",
+                "required": true,
+                "default": " You are a helpful assistant that can answer questions and help with tasks. You are part of a company called {{company_name}}. This is the company Description: {{company_description}}",
+                "substitutions": [
+                    {
+                        "name": "company_name",
+                        "description": "The Name of the company",
+                        "type": "text",
+                        "required": true
+                    },
+                    {
+                        "name": "company_description",
+                        "description": "The Description of the company. Please describe the company in a few sentences",
+                        "type": "long_text",
+                        "required": true
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "3",
+        "name": "Supporto Dipendenti",
+        "description": "Assistente di supporto per i dipendenti",
+        "fields": [
+            {
+                "section": "GENERAL",
+                "name": "Assistant Name",
+                "description": "The name of your assistant",
+                "type": "text",
+                "required": true
+            },
+            {
+                "section": "GENERAL",
+                "name": "Assistant Description",
+                "description": "The description of your assistant",
+                "type": "text",
+                "required": true,
+                "default": "Assistente per il Sito Aziendale"
+            },
+            {
+                "section": "GENERAL",
+                "name": "Assistant Image",
+                "description": "The image of your assistant",
+                "type": "image",
+                "required": false
+            },
+            {
+                "section": "AISETTING",
+                "name": "model",
+                "description": "The model of your assistant. Here you find our suggested models, you can customize further later.",
+                "type": "select",
+                "required": true,
+                "options": [
+                    {
+                        "value": "gpt-4.1-mini",
+                        "label": "GPT-4.1-Mini",
+                        "selected": true,
+                        "description": "The best value for money. 0.5 Credit per Message"
+                    },
+                    {
+                        "value": "gpt-4.1",
+                        "label": "GPT-4.1",
+                        "description": "Maximum intelligence, overkill for most cases. 2 Credit per Message"
+                    },
+                    {
+                        "value": "gemini-2.5-flash",
+                        "label": "Gemini 2.5 Flash",
+                        "description": "Very value for money. 0.5 Credit per Message"
+                    },
+                    {
+                        "value": "gemini-2.5-pro",
+                        "label": "Gemini 2.5 Pro",
+                        "description": "The best value for money. 2 Credit per Message"
+                    }
+                ]
+            },
+            {
+                "section": "AISETTING",
+                "name": "WELCOME_MESSAGE",
+                "description": "The welcome message of your assistant",
+                "type": "text",
+                "required": true,
+                "default": "Hello, Welcome to Our Website, i Am Michela, your assistant, how can I help you today?"
+            },
+            {
+                "section": "AISETTING",
+                "name": "SYSTEM_PROMPT",
+                "description": "This is the system prompt of your assistant. You can customize it later.",
+                "type": "text",
+                "required": true,
+                "default": " You are a helpful assistant that can answer questions and help with tasks. You are part of a company called {{company_name}}. This is the company Description: {{company_description}}",
+                "substitutions": [
+                    {
+                        "name": "company_name",
+                        "description": "The Name of the company",
+                        "type": "text",
+                        "required": true
+                    },
+                    {
+                        "name": "company_description",
+                        "description": "The Description of the company. Please describe the company in a few sentences",
+                        "type": "long_text",
+                        "required": true
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "4",
+        "name": "Assistente di Marketing",
+        "description": "Assistente di supporto per il marketing",
+        "fields": [
+            {
+                "section": "GENERAL",
+                "name": "Assistant Name",
+                "description": "The name of your assistant",
+                "type": "text",
+                "required": true
+            },
+            {
+                "section": "GENERAL",
+                "name": "Assistant Description",
+                "description": "The description of your assistant",
+                "type": "text",
+                "required": true,
+                "default": "Assistente per il Sito Aziendale"
+            },
+            {
+                "section": "GENERAL",
+                "name": "Assistant Image",
+                "description": "The image of your assistant",
+                "type": "image",
+                "required": false
+            },
+            {
+                "section": "AISETTING",
+                "name": "model",
+                "description": "The model of your assistant. Here you find our suggested models, you can customize further later.",
+                "type": "select",
+                "required": true,
+                "options": [
+                    {
+                        "value": "gpt-4.1-mini",
+                        "label": "GPT-4.1-Mini",
+                        "selected": true,
+                        "description": "The best value for money. 0.5 Credit per Message"
+                    },
+                    {
+                        "value": "gpt-4.1",
+                        "label": "GPT-4.1",
+                        "description": "Maximum intelligence, overkill for most cases. 2 Credit per Message"
+                    },
+                    {
+                        "value": "gemini-2.5-flash",
+                        "label": "Gemini 2.5 Flash",
+                        "description": "Very value for money. 0.5 Credit per Message"
+                    },
+                    {
+                        "value": "gemini-2.5-pro",
+                        "label": "Gemini 2.5 Pro",
+                        "description": "The best value for money. 2 Credit per Message"
+                    }
+                ]
+            },
+            {
+                "section": "AISETTING",
+                "name": "WELCOME_MESSAGE",
+                "description": "The welcome message of your assistant",
+                "type": "text",
+                "required": true,
+                "default": "Hello, Welcome to Our Website, i Am Michela, your assistant, how can I help you today?"
+            },
+            {
+                "section": "AISETTING",
+                "name": "SYSTEM_PROMPT",
+                "description": "This is the system prompt of your assistant. You can customize it later.",
+                "type": "text",
+                "required": true,
+                "default": " You are a helpful assistant that can answer questions and help with tasks. You are part of a company called {{company_name}}. This is the company Description: {{company_description}}",
+                "substitutions": [
+                    {
+                        "name": "company_name",
+                        "description": "The Name of the company",
+                        "type": "text",
+                        "required": true
+                    },
+                    {
+                        "name": "company_description",
+                        "description": "The Description of the company. Please describe the company in a few sentences",
+                        "type": "long_text",
+                        "required": true
+                    }
+                ]
+            }
+        ]
+    }
+]

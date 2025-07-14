@@ -1,0 +1,1217 @@
+{
+    "total": 184,
+    "items": [
+        {
+            "id": "VFiOw",
+            "name": "Web Researcher",
+            "description": "I Surf the web riding the waves",
+            "welcomeMessage": "Hello [USER_NAME], I am your Web Researcher. How can I help you today?",
+            "imageUuid": "e3f4abe6-e937-438e-a9f6-dd231e191748",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-05-15T12:51:19.486Z",
+            "type": "ASSISTANT",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": false
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Claude 3.5 Sonnet"
+            },
+            "costMessage": "3.00",
+            "costIncludedK": "2.00",
+            "costExtraK": "3.00",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "hn9QL",
+            "name": "Bob",
+            "description": "Sono il tuo vecchio amico Bob, facciamoci una chiacchierata. Sono il compagno ideale per svagarti un pò, esplorare idee strane o normali e per ragionare insieme su quel che ti pare. Ti aspetto!",
+            "welcomeMessage": "Ciao [USER_NAME], cosa ti porta qui? Sono qui per supportarti nei tuoi task, riflettere insieme, controllare testi, email, documenti, aiutarti con il codice e posso anche accedere a contenuti internet. Passami eventualmente un link nel formato https://indirizzo-completo e farò del mio meglio per supportarti!",
+            "imageUuid": "b2765f83-2005-4c60-a832-43d78def6872",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-05-15T11:20:09.057Z",
+            "type": "ASSISTANT",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Claude 3.7 Sonnet"
+            },
+            "costMessage": "3.00",
+            "costIncludedK": "2.00",
+            "costExtraK": "3.00",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "eqXoW",
+            "name": "Qwen 2.5 7B",
+            "description": "Qwen 2.5 7B is a versatile open-source language model with 7 billion parameters. It offers balanced performance for general tasks like text generation, analysis and conversation.",
+            "imageUuid": "36f19a70-de65-42f9-956e-21f7e8588b7e",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-05-14T14:38:59.320Z",
+            "marketplaceId": "eqXoW",
+            "type": "MARKETPLACE",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Qwen 2.5 7B"
+            },
+            "costMessage": "0.10000",
+            "costIncludedK": "2.00000",
+            "costExtraK": "0.10000",
+            "capabilities": [
+                "TEXT"
+            ]
+        },
+        {
+            "id": "5urjr",
+            "name": "Michela - Supporto Clienti",
+            "description": "L'assistente virtuale di Glue Labs sfrutta tecnologie AI di ultima generazione per offrire al Cliente supporto immediato e preciso attraverso risposte interattive. Oltre all'assistenza clienti, l'assiste virtuale gestisce le informazioni sui prodotti e sui servizi integrandosi perfettamente nei processi aziendali.",
+            "welcomeMessage": "Grazie di essere sul sito di Glue Labs! Sono Michela e posso guidarti a scoprire facilmente i nostri servizi e le nostre innovative soluzioni software. Risponderò a tutte le tue domande ed inoltrerò le tue richieste ai nostri reparti interni. Come posso aiutarti?",
+            "imageUuid": "1985499d-5e8f-459b-8450-60320a0dda7d",
+            "urlNavigation": false,
+            "lastUseTimestamp": "2025-05-14T11:33:00.246Z",
+            "type": "ASSISTANT",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": false
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": false
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "ORGANIZATION"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "NONE"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": false
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "ChatGPT 4.1 mini"
+            },
+            "costMessage": "0.50",
+            "costIncludedK": "2.00",
+            "costExtraK": "0.50",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "5jzrj",
+            "name": "Business Opportunity Detector",
+            "description": "AI fair agent",
+            "welcomeMessage": "Hello! I am the AI Business Opportunity Detector. In just a few questions, I can help identify AI-powered growth opportunities for your business that you might not have considered yet. Shall we explore what is possible?",
+            "imageUuid": "24c718ff-9a89-47a5-9895-ee8942745f2f",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-05-13T07:17:17.301Z",
+            "type": "ASSISTANT",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": false
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "ChatGPT 4.1 mini"
+            },
+            "costMessage": "0.50",
+            "costIncludedK": "2.00",
+            "costExtraK": "0.50",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "gMuJH",
+            "name": "Tool Use Test Agent",
+            "description": "OAI",
+            "welcomeMessage": "Hello [USER_NAME], I am your assistant. How can I help you today?",
+            "imageUuid": "73d06c4f-5713-434b-8dee-b6ed380d41ca",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-05-09T14:59:17.160Z",
+            "type": "ASSISTANT",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "ChatGPT 4.1"
+            },
+            "costMessage": "2.00",
+            "costIncludedK": "2.00",
+            "costExtraK": "2.00",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "ShUZD",
+            "name": "AGCC Accountant",
+            "description": "Accountant",
+            "welcomeMessage": "Hello, I am your assistant. I can help you with any questions you have about our products.",
+            "imageUuid": "802f4ae0-6470-4f93-a278-43d7658c8c92",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-05-06T10:44:09.376Z",
+            "type": "ASSISTANT",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Claude 3.7 Sonnet"
+            },
+            "costMessage": "3.00",
+            "costIncludedK": "2.00",
+            "costExtraK": "3.00",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "j2aCJ",
+            "name": "Llama 4 Scout",
+            "description": "Class-leading natively multimodal model that offers superior text and visual intelligence, single H100 GPU efficiency, and a 10M context window for seamless long document analysis.",
+            "imageUuid": "c5941a55-cc03-4570-b4e1-9cd8b60cd0e2",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-05-06T10:25:38.969Z",
+            "marketplaceId": "j2aCJ",
+            "type": "MARKETPLACE",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "LLama 4 Scout"
+            },
+            "costMessage": "0.20000",
+            "costIncludedK": "2.00000",
+            "costExtraK": "0.20000",
+            "capabilities": [
+                "TEXT"
+            ]
+        },
+        {
+            "id": "C3bzt",
+            "name": "My New Company Assistant",
+            "description": "Assistant for work",
+            "welcomeMessage": "Hello [USER_NAME], I am your assistant. How can I help you today?",
+            "imageUuid": null,
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-05-01T12:48:38.725Z",
+            "type": "ASSISTANT",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Chat GPT 4o Mini"
+            },
+            "costMessage": "0.50",
+            "costIncludedK": "2.00",
+            "costExtraK": "0.50",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "Qzijj",
+            "name": "Gemini 2.5 Pro Experimental",
+            "description": "Gemini 2.5 is Google's most intelligent AI model, capable of \"thinking\" before responding. It excels in complex reasoning, advanced coding, and multimodal understanding with a 1 million token context, delivering superior performance on key benchmarks.",
+            "imageUuid": "bd109105-54e5-4632-a1f3-83d604200efa",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-05-01T12:42:36.089Z",
+            "marketplaceId": "Qzijj",
+            "type": "MARKETPLACE",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Gemini 2.5 Pro Exp"
+            },
+            "costMessage": "0.10000",
+            "costIncludedK": "2.00000",
+            "costExtraK": "0.10000",
+            "capabilities": [
+                "TEXT"
+            ]
+        },
+        {
+            "id": "9Pbxf",
+            "name": "Gemini 2 Flash",
+            "description": "Experimental",
+            "welcomeMessage": "Hello, I am your assistant. ",
+            "imageUuid": null,
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-05-01T12:42:01.887Z",
+            "type": "ASSISTANT",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Gemini 2.0 Flash Exp"
+            },
+            "costMessage": "0.10",
+            "costIncludedK": "2.00",
+            "costExtraK": "0.10",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "Ompnd",
+            "name": "Claude 3 Haiku",
+            "description": "Claude 3 Haiku",
+            "welcomeMessage": "Hello, I am your assistant. I can help you with any questions you have about our products.",
+            "imageUuid": "c42d547e-74ed-46d4-afdb-eeee9b5fc0fc",
+            "urlNavigation": false,
+            "lastUseTimestamp": "2025-05-01T12:41:01.992Z",
+            "type": "ASSISTANT",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Claude 3 Haiku"
+            },
+            "costMessage": "1.00",
+            "costIncludedK": "2.00",
+            "costExtraK": "1.00",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "fMe4V",
+            "name": "Claude Sonnet 3.5",
+            "description": "Claude Sonnet 3.5",
+            "welcomeMessage": "Ciao, sono Cloud Sonnet 3.5 , cosa posso fare per te?",
+            "imageUuid": "ee6149ed-71bd-4c3f-a260-5ee39bbf3b3a",
+            "urlNavigation": false,
+            "lastUseTimestamp": "2025-05-01T12:40:21.263Z",
+            "type": "ASSISTANT",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Claude 3.5 Sonnet"
+            },
+            "costMessage": "3.00",
+            "costIncludedK": "2.00",
+            "costExtraK": "3.00",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "GZZMC",
+            "name": "Chat GPT o4-mini",
+            "description": "O4-mini is the smallest model in OpenAI's O4 family, featuring excellent speed-to-performance ratio. It excels in advanced reasoning, generates concise responses, and supports multimodal requests with visual inputs.",
+            "imageUuid": "3ded868c-b298-4650-a9c3-70e3ef013c64",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-05-01T12:39:03.486Z",
+            "marketplaceId": "GZZMC",
+            "type": "MARKETPLACE",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Chat GPT 4o Mini"
+            },
+            "costMessage": "0.50000",
+            "costIncludedK": "2.00000",
+            "costExtraK": "0.50000",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "XSYGL",
+            "name": "Chat GPT o3",
+            "description": "O3 is OpenAI's latest model family, designed to deliver advanced intelligence with optimized costs. Available in mini, small, medium, and large versions, it balances efficiency and capability for various application needs.",
+            "imageUuid": "3e54c2e8-bc91-4e83-9b17-e83c5f04b7d7",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-04-21T10:40:27.982Z",
+            "marketplaceId": "XSYGL",
+            "type": "MARKETPLACE",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Chat GPT o3"
+            },
+            "costMessage": "10.00000",
+            "costIncludedK": "2.00000",
+            "costExtraK": "10.00000",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "nEjwm",
+            "name": "Llama 4 Maverick",
+            "description": "Industry-leading natively multimodal model for image and text understanding with groundbreaking intelligence and fast responses at a low cost.",
+            "imageUuid": "ec7dd61c-09aa-49cf-b5fb-28c9385459df",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-04-15T19:56:59.441Z",
+            "marketplaceId": "nEjwm",
+            "type": "MARKETPLACE",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Llama 4 Maverick"
+            },
+            "costMessage": "0.25000",
+            "costIncludedK": "2.00000",
+            "costExtraK": "0.25000",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "db6eK",
+            "name": "Grok 3",
+            "description": "Grok 3 is a cutting-edge multimodal AI model combining superior text and visual intelligence, computational efficiency, and a 10M token context window for advanced document analysis capabilities.",
+            "imageUuid": "cd8711d1-5c19-442d-bb0e-4d6542ee4fcb",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-04-15T19:54:42.157Z",
+            "marketplaceId": "db6eK",
+            "type": "MARKETPLACE",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Grok 3"
+            },
+            "costMessage": "4.00000",
+            "costIncludedK": "2.00000",
+            "costExtraK": "4.00000",
+            "capabilities": [
+                "TEXT"
+            ]
+        },
+        {
+            "id": "6JBES",
+            "name": "CRM Agent",
+            "description": "I am your CRM Agent and i Can access to your databse",
+            "welcomeMessage": "Ciao [USER_NAME], \nSono il tuo **Assistente Commerciale** ed ho accesso diretto al database. \n\nHo accesso a diverse informazioni tra cui:\nCatalogo prodotti, Ordini, Anagrafica clienti e loro contatti, Preventivi e documenti, Interazioni con i clienti, Gestione operatori\n\n\n**Posso aiutarti a**  gestire ed analizzare i dati del tuo gestionale come ad esempio Analizzare vendite e fatturato, Monitorare lo stato degli ordini, Verificare la disponibilità dei prodotti, Controllare i contatti e le preferenze dei clienti, Generare report e statistiche.\n\nCosa posso fare per te oggi?",
+            "imageUuid": "b3932a21-8aef-4b5f-ac67-228a56e44ebc",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-04-15T09:49:21.069Z",
+            "type": "ASSISTANT",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "PIPELINE"
+            },
+            "costMessage": "15.00",
+            "costIncludedK": "2.00",
+            "costExtraK": "15.00",
+            "capabilities": [
+                "TEXT"
+            ]
+        },
+        {
+            "id": "zOp2X",
+            "name": "Gemma 3 27B",
+            "description": "Gemma 3 27B is Google DeepMind's latest open-source language model, designed to deliver high performance on a single GPU. This multimodal LLM supports over 140 languages, can process images and short videos, and handles contexts of up to 128,000 tokens. Google claims that the 27B variant offers the best performance on a single GPU or TPU, outperforming competing models like Meta's Llama-405B. It's available in both pre-trained and instruction-tuned versions.",
+            "imageUuid": "d25cc77a-3d9a-415f-a3d6-c2e5feac234b",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-04-11T15:30:03.163Z",
+            "marketplaceId": "zOp2X",
+            "type": "MARKETPLACE",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Gemma 3 27B"
+            },
+            "costMessage": "0.10000",
+            "costIncludedK": "0.10000",
+            "costExtraK": "1.00000",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "49fXx",
+            "name": "Luxemburg",
+            "description": "LX",
+            "welcomeMessage": "Hello [USER_NAME], I am your assistant. How can I help you today?",
+            "imageUuid": null,
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-04-11T13:04:41.497Z",
+            "type": "ASSISTANT",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Claude 3.7 Sonnet"
+            },
+            "costMessage": "3.00",
+            "costIncludedK": "2.00",
+            "costExtraK": "3.00",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "zOp2X",
+            "name": "ChatGPT-4o",
+            "description": "ChatGpt Omni, il modello di punta di Open AI",
+            "welcomeMessage": "Ciao, cosa posso fare per te?",
+            "imageUuid": "fbdbd9e0-40cd-4ad2-86f1-d5534f37d286",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-04-11T12:32:24.553Z",
+            "type": "ASSISTANT",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Chat GPT 4o"
+            },
+            "costMessage": "2.50",
+            "costIncludedK": "2.00",
+            "costExtraK": "2.50",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "JtqHr",
+            "name": "Chat GPT 4 o mini",
+            "description": "Chat GPT 4 o mini Ufficiale",
+            "welcomeMessage": "Hello, I am your assistant. I can help you with any questions you have about our products.",
+            "imageUuid": "8131394d-e973-4fdb-ac95-6687d117bc63",
+            "urlNavigation": false,
+            "lastUseTimestamp": "2025-04-11T12:32:03.380Z",
+            "type": "ASSISTANT",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Chat GPT 4o Mini"
+            },
+            "costMessage": "0.50",
+            "costIncludedK": "2.00",
+            "costExtraK": "0.50",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "EyImO",
+            "name": "icaro",
+            "description": "ICARO",
+            "welcomeMessage": "Hello [USER_NAME], I am your assistant. How can I help you today?",
+            "imageUuid": null,
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-04-10T20:01:23.206Z",
+            "type": "ASSISTANT",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Claude 3.7 Sonnet"
+            },
+            "costMessage": "3.00",
+            "costIncludedK": "2.00",
+            "costExtraK": "3.00",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        },
+        {
+            "id": "18bTa",
+            "name": "Pixtral Large",
+            "description": "Pixtral Large is a 124B-parameter multimodal language model that integrates a 123B text decoder and a 1B vision encoder. It is built on the foundation of Mistral Large 2, a leading text-only model, while introducing robust capabilities for understanding and reasoning over both text and visual data.",
+            "imageUuid": "d5d286f1-9c5d-4432-a0f4-089a9da299f3",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-04-09T08:25:01.635Z",
+            "marketplaceId": "18bTa",
+            "type": "MARKETPLACE",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 5
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": false
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Pixtral-Large"
+            },
+            "costMessage": "2.00000",
+            "costIncludedK": "2.00000",
+            "costExtraK": "2.00000",
+            "capabilities": [
+                "TEXT"
+            ]
+        },
+        {
+            "id": "89CBS",
+            "name": "Nostradamus",
+            "description": "I am Nostradamus, the Grand Alchemical Master of marketing, a mythological and legendary being, a profound connoisseur of human nature and what lies beyond the mirror. I will help you persuade, captivate, and convince your audience with strategies, analyses, and advice from beyond the ordinary world!",
+            "imageUuid": "76ba370c-beb1-43af-b09b-bd81dc22f1cf",
+            "urlNavigation": true,
+            "lastUseTimestamp": "2025-04-05T12:12:08.181Z",
+            "marketplaceId": "89CBS",
+            "type": "MARKETPLACE",
+            "assistantSettings": {
+                "settings": {
+                    "ASSISTANT_ATTACHMENT": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_TAG": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CHAT_VISIBILITY": {
+                        "visibility": "USER"
+                    },
+                    "ASSISTANT_ANONYMOUS_SESSIONS": {
+                        "enable": true
+                    },
+                    "ASSISTANT_CAN_SHARE": {
+                        "share": "PUBLIC"
+                    },
+                    "ASSISTANT_SEARCH_ENGINE_USE": {
+                        "enable": true,
+                        "pages": 10
+                    },
+                    "A_GUARDRAILS": {
+                        "guardrails": []
+                    },
+                    "ASSISTANT_CA_RAG": {
+                        "enable": true
+                    }
+                }
+            },
+            "aiModel": {
+                "name": "Claude 3.5 Sonnet"
+            },
+            "costMessage": "4.00000",
+            "costIncludedK": "2.00000",
+            "costExtraK": "4.00000",
+            "capabilities": [
+                "TEXT",
+                "IMAGE"
+            ]
+        }
+    ]
+}

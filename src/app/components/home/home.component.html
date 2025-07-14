@@ -1,0 +1,264 @@
+<div class="home-container">
+  <mat-toolbar color="primary" class="toolbar">
+    <button mat-icon-button (click)="toggleSidebar()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span class="spacer"></span>
+    <span class="app-title">Dashboard Agenti</span>
+    <span class="spacer"></span>
+    
+    <button mat-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon>
+      <span *ngIf="currentUser()">{{ currentUser()?.username }}</span>
+    </button>
+    
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>exit_to_app</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  </mat-toolbar>
+
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav 
+      #sidenav 
+      [mode]="sidenavMode()" 
+      [opened]="sidenavOpened()" 
+      class="sidenav">
+      
+      <div class="sidenav-header">
+        <h3>Filtri</h3>
+      </div>
+      
+      <mat-nav-list>
+        <a mat-list-item routerLink="/home" [class.active]="true">
+          <mat-icon matListItemIcon>home</mat-icon>
+          <span matListItemTitle>Home</span>
+        </a>
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="main-content">
+      <div class="content-wrapper">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+          <h1>Benvenuto, {{ currentUser()?.username }}!</h1>
+          <p>Gestisci i tuoi agenti AI</p>
+        </div>
+
+        <!-- Agents Dashboard Content -->
+        <div class="content-section">
+          <mat-card class="content-card">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>smart_toy</mat-icon>
+                Gestione Agenti
+              </mat-card-title>
+              <mat-card-subtitle>
+                <span *ngIf="searchResults()">
+                  {{ searchResults()?.total }} agenti trovati (pagina {{ searchResults()?.page }} di {{ searchResults()?.totalPages }})
+                </span>
+                <span *ngIf="!searchResults() && filteredResults()">
+                  {{ filteredResults()?.total }} agenti {{ getFilterLabel() }} (pagina {{ filteredResults()?.page }} di {{ filteredResults()?.totalPages }})
+                </span>
+                <span *ngIf="!searchResults() && !filteredResults()">
+                  {{ filteredAgents().length }} agenti {{ getFilterLabel() }}
+                </span>
+              </mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              <!-- Search Section -->
+              <div class="search-section">
+                <div class="search-bar">
+                  <mat-form-field appearance="outline" class="search-field">
+                    <mat-label>Cerca agenti...</mat-label>
+                    <input 
+                      matInput 
+                      #searchInput
+                      [value]="searchQuery()"
+                      (input)="onSearchQueryChange(searchInput.value)"
+                      [matAutocomplete]="auto"
+                      placeholder="Nome, descrizione, modello AI...">
+                    <mat-icon matSuffix>search</mat-icon>
+                    <mat-autocomplete #auto="matAutocomplete">
+                      <mat-option *ngFor="let suggestion of searchSuggestions()" [value]="suggestion">
+                        {{ suggestion }}
+                      </mat-option>
+                    </mat-autocomplete>
+                  </mat-form-field>
+                  
+                  <button 
+                    mat-icon-button 
+                    (click)="clearSearch()" 
+                    *ngIf="searchQuery() || searchResults()"
+                    matTooltip="Cancella ricerca">
+                    <mat-icon>clear</mat-icon>
+                  </button>
+                </div>
+
+                <!-- Advanced Filters -->
+                <div class="advanced-filters">
+                  <mat-form-field appearance="outline" class="filter-field">
+                    <mat-label>Modello AI</mat-label>
+                    <mat-select 
+                      [value]="searchFilters().aiModel"
+                      (selectionChange)="onFilterChange('aiModel', $event.value)">
+                      <mat-option value="">Tutti i modelli</mat-option>
+                      <mat-option *ngFor="let model of availableAiModels()" [value]="model">
+                        {{ model }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="filter-field">
+                    <mat-label>Ordina per</mat-label>
+                    <mat-select 
+                      [value]="searchFilters().sortBy"
+                      (selectionChange)="onFilterChange('sortBy', $event.value)">
+                      <mat-option value="">Rilevanza</mat-option>
+                      <mat-option value="name">Nome</mat-option>
+                      <mat-option value="lastUse">Ultimo utilizzo</mat-option>
+                      <mat-option value="cost">Costo</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+
+                  <!-- <div class="filter-chips">
+                    <mat-chip-set>
+                      <mat-chip 
+                        [class.selected]="searchFilters().hasUrlNavigation === true"
+                        (click)="onFilterChange('hasUrlNavigation', searchFilters().hasUrlNavigation === true ? undefined : true)">
+                        <mat-icon>language</mat-icon>
+                        Navigazione Web
+                      </mat-chip>
+                    </mat-chip-set>
+                  </div> -->
+                </div>
+              </div>
+
+              <div class="agents-actions">
+                <button mat-raised-button color="primary" (click)="openAgentCreationModal()">
+                  <mat-icon>add</mat-icon>
+                  Nuovo Agente
+                </button>
+                <button mat-button (click)="loadAgents()">
+                  <mat-icon>refresh</mat-icon>
+                  Ricarica
+                </button>
+              </div>
+
+              <div *ngIf="loadingAgents() || isSearching()" class="loading-container">
+                <mat-spinner diameter="40"></mat-spinner>
+                <p>{{ isSearching() ? 'Ricerca in corso...' : 'Caricamento agenti...' }}</p>
+              </div>
+
+              <div *ngIf="!loadingAgents() && !isSearching() && filteredAgents().length === 0" class="no-agents">
+                <mat-icon>smart_toy</mat-icon>
+                <p>{{ searchQuery() || searchResults() ? 'Nessun agente trovato per i criteri di ricerca' : 'Nessun agente trovato' }}</p>
+              </div>
+
+              <div *ngIf="!loadingAgents() && !isSearching() && filteredAgents().length > 0" class="agents-grid">
+                <mat-card 
+                  *ngFor="let agent of filteredAgents(); trackBy: trackAgent" 
+                  class="agent-card"
+                  (click)="selectAgent(agent)">
+                  
+                  <mat-card-header>
+                    <div mat-card-avatar class="agent-avatar">
+                      <mat-icon *ngIf="agent.type === 'ASSISTANT'">smart_toy</mat-icon>
+                      <mat-icon *ngIf="agent.type === 'MARKETPLACE'">store</mat-icon>
+                    </div>
+                    <mat-card-title>{{ agent.name }}</mat-card-title>
+                    <mat-card-subtitle>
+                      <mat-chip-set>
+                        <mat-chip [ngClass]="'type-' + agent.type.toLowerCase()">
+                          {{ agent.type === 'ASSISTANT' ? 'Assistente' : 'Marketplace' }}
+                        </mat-chip>
+                      </mat-chip-set>
+                    </mat-card-subtitle>
+                  </mat-card-header>
+
+                  <mat-card-content>
+                    <p class="agent-description">{{ agent.description }}</p>
+                    
+                    <div class="agent-details">
+                      <div *ngIf="agent.aiModel" class="detail-item">
+                        <mat-icon>psychology</mat-icon>
+                        <span>{{ agent.aiModel.name }}</span>
+                      </div>
+                      
+                      <div *ngIf="agent.lastUseTimestamp" class="detail-item">
+                        <mat-icon>schedule</mat-icon>
+                        <span>{{ formatDate(agent.lastUseTimestamp) }}</span>
+                      </div>
+                      
+                      <div *ngIf="agent.costMessage" class="detail-item">
+                        <mat-icon>euro</mat-icon>
+                        <span>{{ agent.costMessage }}€ per messaggio</span>
+                      </div>
+
+                      <div *ngIf="agent.urlNavigation" class="detail-item">
+                        <mat-icon>language</mat-icon>
+                        <span>Navigazione Web</span>
+                      </div>
+                    </div>
+                  </mat-card-content>
+
+                  <mat-card-actions align="end">
+                    <button mat-button color="primary" (click)="openAgent(agent, $event)">
+                      <mat-icon>chat</mat-icon>
+                      Apri Chat
+                    </button>
+                    <button mat-icon-button [matMenuTriggerFor]="agentMenu" (click)="$event.stopPropagation()">
+                      <mat-icon>more_vert</mat-icon>
+                    </button>
+                    
+                    <mat-menu #agentMenu="matMenu">
+                      <button mat-menu-item (click)="editAgent(agent)">
+                        <mat-icon>edit</mat-icon>
+                        <span>Modifica</span>
+                      </button>
+                      <button mat-menu-item (click)="duplicateAgent(agent)">
+                        <mat-icon>content_copy</mat-icon>
+                        <span>Duplica</span>
+                      </button>
+                      <button mat-menu-item (click)="deleteAgent(agent)" class="delete-action">
+                        <mat-icon>delete</mat-icon>
+                        <span>Elimina</span>
+                      </button>
+                    </mat-menu>
+                  </mat-card-actions>
+                </mat-card>
+              </div>
+
+              <!-- Pagination -->
+              <!-- Pagination for Search Results -->
+              <div *ngIf="searchResults() && searchResults()!.totalPages > 1" class="pagination-container">
+                <mat-paginator
+                  [length]="searchResults()!.total"
+                  [pageSize]="searchResults()!.pageSize"
+                  [pageIndex]="searchResults()!.page - 1"
+                  [pageSizeOptions]="[6, 12, 24, 48]"
+                  (page)="onPageChange($event.pageIndex + 1)"
+                  showFirstLastButtons>
+                </mat-paginator>
+              </div>
+              
+              <!-- Pagination for Filtered Results -->
+              <div *ngIf="!searchResults() && filteredResults() && filteredResults()!.totalPages > 1" class="pagination-container">
+                <mat-paginator
+                  [length]="filteredResults()!.total"
+                  [pageSize]="filteredResults()!.pageSize"
+                  [pageIndex]="filteredResults()!.page - 1"
+                  [pageSizeOptions]="[6, 12, 24, 48]"
+                  (page)="onPageChange($event.pageIndex + 1)"
+                  showFirstLastButtons>
+                </mat-paginator>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>
