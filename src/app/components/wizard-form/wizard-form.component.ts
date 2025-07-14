@@ -1,4 +1,12 @@
-import { Component, Inject, DestroyRef, inject } from '@angular/core';
+import {
+  Component,
+  Inject,
+  DestroyRef,
+  inject,
+  ChangeDetectionStrategy,
+  OnDestroy,
+  ChangeDetectorRef,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormControl,
@@ -37,6 +45,7 @@ export interface WizardFormData {
 @Component({
   selector: 'app-wizard-form',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,
     ReactiveFormsModule,
@@ -76,13 +85,15 @@ export interface WizardFormData {
                 Campi da Configurare
               </h3>
               <div class="progress-indicator">
-                {{ completedFieldsCount }} /
-                {{ totalFieldsCount }} completati
+                {{ completedFieldsCount }} / {{ totalFieldsCount }} completati
               </div>
             </div>
 
             <div class="sections-list">
-              <div *ngFor="let section of sections" class="section-group">
+              <div
+                *ngFor="let section of sections; trackBy: trackBySectionName"
+                class="section-group"
+              >
                 <h4 class="section-title">{{ section }}</h4>
                 <mat-list>
                   <mat-list-item
@@ -147,7 +158,9 @@ export interface WizardFormData {
                   <mat-label>{{ selectedField?.name }}</mat-label>
                   <input matInput [formControlName]="selectedField.name" />
                   <mat-error
-                    *ngIf="getFieldControl(selectedField.name)?.hasError('required')"
+                    *ngIf="
+                      getFieldControl(selectedField.name)?.hasError('required')
+                    "
                   >
                     Questo campo è obbligatorio
                   </mat-error>
@@ -166,7 +179,9 @@ export interface WizardFormData {
                     rows="4"
                   ></textarea>
                   <mat-error
-                    *ngIf="getFieldControl(selectedField.name)?.hasError('required')"
+                    *ngIf="
+                      getFieldControl(selectedField.name)?.hasError('required')
+                    "
                   >
                     Questo campo è obbligatorio
                   </mat-error>
@@ -185,7 +200,9 @@ export interface WizardFormData {
                     [formControlName]="selectedField.name"
                   />
                   <mat-error
-                    *ngIf="getFieldControl(selectedField.name)?.hasError('required')"
+                    *ngIf="
+                      getFieldControl(selectedField.name)?.hasError('required')
+                    "
                   >
                     Questo campo è obbligatorio
                   </mat-error>
@@ -226,7 +243,9 @@ export interface WizardFormData {
                     </mat-option>
                   </mat-select>
                   <mat-error
-                    *ngIf="getFieldControl(selectedField.name)?.hasError('required')"
+                    *ngIf="
+                      getFieldControl(selectedField.name)?.hasError('required')
+                    "
                   >
                     Questo campo è obbligatorio
                   </mat-error>
@@ -278,7 +297,9 @@ export interface WizardFormData {
                     </div>
                   </div>
                   <mat-error
-                    *ngIf="getFieldControl(selectedField.name)?.hasError('required')"
+                    *ngIf="
+                      getFieldControl(selectedField.name)?.hasError('required')
+                    "
                   >
                     Questo campo è obbligatorio
                   </mat-error>
@@ -286,7 +307,11 @@ export interface WizardFormData {
 
                 <!-- Substitutions -->
                 <div
-                  *ngIf="selectedField && selectedField.substitutions && selectedField.substitutions.length > 0"
+                  *ngIf="
+                    selectedField &&
+                    selectedField.substitutions &&
+                    selectedField.substitutions.length > 0
+                  "
                   class="substitutions-section"
                 >
                   <h4>Sostituzioni Richieste:</h4>
@@ -669,18 +694,22 @@ export interface WizardFormData {
     `,
   ],
 })
-export class WizardFormComponent {
+export class WizardFormComponent implements OnDestroy {
   wizard: Wizard;
   wizardForm!: FormGroup;
   selectedField: WizardField | null = null;
   isSaving = false;
   imagePreviewUrls: { [fieldName: string]: string } = {};
   private destroyRef = inject(DestroyRef);
+  private fieldSwitchTimeout: any;
+  private _completedFieldsCount: number = 0;
+  private _sections: string[] = [];
 
   constructor(
     private dialogRef: MatDialogRef<WizardFormComponent>,
     private wizardService: WizardService,
     private snackBar: MatSnackBar,
+    private cdr: ChangeDetectorRef,
     @Inject(MAT_DIALOG_DATA) public data: WizardFormData
   ) {
     this.wizard = data.wizard;
@@ -689,6 +718,13 @@ export class WizardFormComponent {
     // Select first field by default
     if (this.wizard.fields.length > 0) {
       this.selectedField = this.wizard.fields[0];
+    }
+  }
+
+  ngOnDestroy(): void {
+    // Clean up any pending timeouts
+    if (this.fieldSwitchTimeout) {
+      clearTimeout(this.fieldSwitchTimeout);
     }
   }
 
@@ -749,6 +785,14 @@ export class WizardFormComponent {
     }
 
     this.wizardForm = new FormGroup(formControls);
+
+    // Add debounced value changes listener to prevent lag
+    this.wizardForm.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        // Manually trigger change detection for computed properties
+        this.cdr.markForCheck();
+      });
   }
 
   getFieldsBySection(section: string): WizardField[] {
@@ -763,19 +807,102 @@ export class WizardFormComponent {
     return sub.name;
   }
 
+  trackBySectionName(index: number, section: string): string {
+    return section;
+  }
+
   getFieldControl(fieldName: string): FormControl | null {
+    if (!this.wizardForm || !fieldName) {
+      return null;
+    }
     return this.wizardForm.get(fieldName) as FormControl;
   }
 
   getFieldValue(fieldName: string): any {
-    return this.getFieldControl(fieldName)?.value;
+    const control = this.getFieldControl(fieldName);
+    return control?.value;
   }
 
   selectField(field: WizardField): void {
-    this.selectedField = field;
+    // Clear any pending field switch timeout
+    if (this.fieldSwitchTimeout) {
+      clearTimeout(this.fieldSwitchTimeout);
+    }
+
+    // Ensure form is properly updated before switching
+    if (this.wizardForm) {
+      this.wizardForm.updateValueAndValidity();
+    }
+
+    this.selectedField = structuredClone(field);
+
+    // Reset form controls for the selected field to ensure clean state
+    if (field && this.wizardForm) {
+      const fieldControl = this.getFieldControl(field.name);
+      if (fieldControl) {
+        // Always reset to the actual stored value or default value for the field
+        // This ensures the field displays its correct data, not residual values from other fields
+        const initialData = this.wizardService.initializeData(
+          this.wizard.fields
+        );
+        const storedValue = fieldControl.value;
+        console.log(
+          `Resetting field: ${field.name}, storedValue:`,
+          storedValue
+        );
+        const defaultValue = initialData[field.name];
+
+        // Use stored value if it exists, otherwise use the default value
+        const correctValue =
+          storedValue !== null &&
+          storedValue !== undefined &&
+          storedValue !== ''
+            ? storedValue
+            : defaultValue;
+
+        fieldControl.patchValue(correctValue);
+        fieldControl.markAsTouched();
+      }
+
+      // Also reset substitution fields if they exist
+      if (field.substitutions) {
+        for (const sub of field.substitutions) {
+          const subControl = this.getFieldControl(sub.name);
+          if (subControl) {
+            // Reset substitution fields to their correct values as well
+            const initialData = this.wizardService.initializeData(
+              this.wizard.fields
+            );
+            const storedSubValue = subControl.value;
+            const defaultSubValue = initialData[sub.name] || '';
+
+            const correctSubValue =
+              storedSubValue !== null &&
+              storedSubValue !== undefined &&
+              storedSubValue !== ''
+                ? storedSubValue
+                : defaultSubValue;
+
+            subControl.patchValue(correctSubValue);
+            subControl.markAsTouched();
+          }
+        }
+      }
+    }
+
+    // Manually trigger change detection for OnPush strategy
+    this.cdr.markForCheck();
+    this.wizardForm.updateValueAndValidity();
+
+    // Clear the timeout reference
+    this.fieldSwitchTimeout = null;
   }
 
   isFieldCompleted(field: WizardField): boolean {
+    if (!this.wizardForm) {
+      return false;
+    }
+
     const control = this.getFieldControl(field.name);
     const value = control?.value;
 
@@ -863,18 +990,27 @@ export class WizardFormComponent {
         return;
       }
 
+      // Get the form control for this field
+      const control = this.getFieldControl(fieldName);
+      if (!control) {
+        return;
+      }
+
       // Create preview URL
       const reader = new FileReader();
       reader.onload = (e) => {
         const result = e.target?.result as string;
+
+        // Update preview URL
         this.imagePreviewUrls[fieldName] = result;
 
-        // Update form value with file name
-        this.getFieldControl(fieldName)?.setValue(file.name);
+        // Update form value with file name - use patchValue to avoid conflicts
+        control.patchValue(file.name);
+        control.markAsTouched();
+        control.updateValueAndValidity();
 
-        // Mark the field as touched to trigger validation
-        this.getFieldControl(fieldName)?.markAsTouched();
-        this.getFieldControl(fieldName)?.updateValueAndValidity();
+        // Trigger change detection
+        this.cdr.markForCheck();
       };
       reader.readAsDataURL(file);
     }
@@ -888,14 +1024,20 @@ export class WizardFormComponent {
     event.stopPropagation();
     event.preventDefault();
 
+    // Remove preview URL
     delete this.imagePreviewUrls[fieldName];
 
-    // Clear form value
-    this.getFieldControl(fieldName)?.setValue('');
+    // Get the form control for this field
+    const control = this.getFieldControl(fieldName);
+    if (control) {
+      // Clear form value using patchValue to avoid conflicts
+      control.patchValue('');
+      control.markAsTouched();
+      control.updateValueAndValidity();
 
-    // Mark the field as touched and update validation
-    this.getFieldControl(fieldName)?.markAsTouched();
-    this.getFieldControl(fieldName)?.updateValueAndValidity();
+      // Trigger change detection
+      this.cdr.markForCheck();
+    }
   }
 
   saveWizard(): void {
@@ -910,6 +1052,7 @@ export class WizardFormComponent {
       .subscribe({
         next: (result) => {
           this.isSaving = false;
+          this.cdr.markForCheck();
           this.snackBar.open('Agente creato con successo!', 'Chiudi', {
             duration: 3000,
             panelClass: ['success-snackbar'],
@@ -921,7 +1064,8 @@ export class WizardFormComponent {
         },
         error: (error) => {
           this.isSaving = false;
-          
+          this.cdr.markForCheck();
+
           // Show error message with retry action
           const snackBarRef = this.snackBar.open(
             error.message || 'Errore durante il salvataggio. Riprova.',

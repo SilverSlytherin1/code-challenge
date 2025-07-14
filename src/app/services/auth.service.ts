@@ -45,8 +45,8 @@ export class AuthService {
           
           // Save to localStorage
           localStorage.setItem('currentUser', JSON.stringify(fakeUser));
-          
-          observer.next(true);
+
+          observer.next(true);          
         } else {
           observer.next(false);
         }
